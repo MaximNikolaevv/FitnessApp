@@ -51,10 +51,7 @@ export default function CreateWorkout({ navigation }) {
     setLoading(true);
 
     try {
-      const workout = await categoryApi.AddWorkout({
-        ...form,
-        user_id: userId,
-      });
+      const workout = await categoryApi.AddWorkout(form, userId);
       navigation.navigate("CreateExercises", { workout });
     } catch (error) {
       Alert.alert(

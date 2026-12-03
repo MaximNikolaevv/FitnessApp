@@ -21,10 +21,6 @@ export function AuthProvider({ children }) {
 
   const isGuest = !isLoggedIn;
 
-
-
-
-
   return (
     <AuthContext.Provider value={{ isLoggedIn, isGuest, isLoading, user, userId }}>
       {children}

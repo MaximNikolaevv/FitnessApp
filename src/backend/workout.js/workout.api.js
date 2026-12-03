@@ -16,10 +16,14 @@ export async function getById(workoutId) {
   return result[0];
 }
 
-export async function AddWorkout(workoutData) {
-  const response = await api.post("/workouts", workoutData, {
-    headers: { Prefer: "return=representation" }, // return the data after the post
-  });
+export async function AddWorkout(workoutData, userId) {
+  const response = await api.post(
+    "/workouts",
+    { ...workoutData, user_id: userId },
+    {
+      headers: { Prefer: "return=representation" }, // return the data after the post
+    },
+  );
   const workout = Array.isArray(response.data)
     ? response.data[0]
     : response.data;
