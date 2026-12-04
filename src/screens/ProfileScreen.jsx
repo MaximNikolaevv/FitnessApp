@@ -1,10 +1,19 @@
-
 import { useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
+import { useCameraPermissions } from "expo-camera";
 import DeleteModal from "../components/SignOutModal";
+import Camera from "../components/Camera";
 import { authApi } from "../backend";
 
 const BG = "#170f0c";
@@ -13,6 +22,7 @@ const DANGER = "#d98f6b";
 export default function ProfileScreen({ navigation }) {
   const [confirmVisible, setConfirmVisible] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [permission, requestPermission] = useCameraPermissions();
 
   const handleDelete = async () => {
     setLoading(true);
@@ -51,7 +61,50 @@ export default function ProfileScreen({ navigation }) {
       />
 
       {/* Sign Out */}
-      <View style={styles.content}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.cameraCard}>
+          <View style={styles.cameraHeader}>
+            <Ionicons name="camera-outline" size={18} color={DANGER} />
+            <Text style={styles.cameraKicker}>CAMERA</Text>
+          </View>
+
+          {permission === null && (
+            <ActivityIndicator color={DANGER} size="large" />
+          )}
+
+          {permission && !permission.granted && (
+            <View style={styles.permissionContent}>
+              <Text style={styles.cameraMessage}>
+                We need your permission to show the camera.
+              </Text>
+              <Pressable
+                onPress={requestPermission}
+                style={({ pressed }) => [
+                  styles.permissionButton,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Text style={styles.permissionButtonText}>
+                  GRANT CAMERA PERMISSION
+                </Text>
+              </Pressable>
+            </View>
+          )}
+
+          {permission?.granted && (
+            <View style={styles.cameraContent}>
+              <Text style={styles.cameraMessage}>
+                Camera permission granted! You can now track your progress by
+                taking pictures of your body.
+              </Text>
+              <Camera />
+            </View>
+          )}
+        </View>
+
         <View style={styles.dangerCard}>
           <View style={styles.dangerHeader}>
             <View style={styles.dangerIcon}>
@@ -77,7 +130,7 @@ export default function ProfileScreen({ navigation }) {
             <Text style={styles.deleteText}>SIGN OUT</Text>
           </Pressable>
         </View>
-      </View>
+      </ScrollView>
 
       <DeleteModal
         confirmVisible={confirmVisible}
@@ -95,10 +148,71 @@ const styles = StyleSheet.create({
   },
 
   content: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: "flex-end",
+    gap: 16,
     paddingHorizontal: 24,
+    paddingTop: 24,
     paddingBottom: 28,
+  },
+
+  cameraCard: {
+    gap: 18,
+    padding: 20,
+    borderRadius: 22,
+    backgroundColor: "rgba(23,15,12,0.88)",
+    borderWidth: 1,
+    borderColor: "rgba(217,143,107,0.35)",
+  },
+
+  cameraHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+
+  cameraKicker: {
+    fontFamily: "OpenSans_600SemiBold",
+    fontSize: 12,
+    letterSpacing: 2.5,
+    color: DANGER,
+  },
+
+  permissionContent: {
+    alignItems: "center",
+    gap: 20,
+    paddingVertical: 8,
+  },
+
+  cameraContent: {
+    alignItems: "center",
+    gap: 16,
+  },
+
+  cameraMessage: {
+    fontFamily: "OpenSans_400Regular",
+    fontSize: 14,
+    lineHeight: 22,
+    textAlign: "center",
+    color: "#d8cbc4",
+  },
+
+  permissionButton: {
+    minHeight: 52,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 18,
+    borderRadius: 15,
+    backgroundColor: "rgba(217,143,107,0.16)",
+    borderWidth: 1,
+    borderColor: "rgba(217,143,107,0.55)",
+  },
+
+  permissionButtonText: {
+    fontFamily: "Oswald_600SemiBold",
+    fontSize: 15,
+    letterSpacing: 1,
+    color: DANGER,
   },
 
   dangerCard: {
