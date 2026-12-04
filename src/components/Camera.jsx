@@ -2,15 +2,14 @@ import { CameraView } from "expo-camera";
 import { useRef, useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 
-export default function Camera() {
+export default function Camera({ onPhotoTaken }) {
   const cameraRef = useRef(null);
   const [isRecording, setIsRecording] = useState(false);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
-  const [photo, setPhoto] = useState(null);
 
   const TakePicture = async () => {
     const photo = await cameraRef.current.takePictureAsync({ quality: 0.5 });
-    setPhoto(photo.uri);
+    onPhotoTaken(photo.uri);
   };
 
   const startRecording = async () => {
