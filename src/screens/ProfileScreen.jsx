@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -22,9 +22,10 @@ const DANGER = "#d98f6b";
 export default function ProfileScreen({ navigation }) {
   const [confirmVisible, setConfirmVisible] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [photo, setPhoto] = useState(null);
   const [permission, requestPermission] = useCameraPermissions();
 
-  const handleDelete = async () => {
+  const handleLogout = async () => {
     setLoading(true);
     try {
       await authApi.logoutUser();
@@ -100,10 +101,26 @@ export default function ProfileScreen({ navigation }) {
                 Camera permission granted! You can now track your progress by
                 taking pictures of your body.
               </Text>
-              <Camera />
+              <Camera onPhotoTaken={setPhoto} />
             </View>
           )}
         </View>
+
+        {photo && (
+          <View style={styles.progressCard}>
+            <View style={styles.progressHeader}>
+              <Ionicons name="images-outline" size={18} color={DANGER} />
+              <Text style={styles.progressTitle}>
+                {`Your Progress on ${new Date().toLocaleDateString()}`}
+              </Text>
+            </View>
+            <Image
+              source={{ uri: photo }}
+              contentFit="cover"
+              style={styles.progressImage}
+            />
+          </View>
+        )}
 
         <View style={styles.dangerCard}>
           <View style={styles.dangerHeader}>
@@ -135,7 +152,7 @@ export default function ProfileScreen({ navigation }) {
       <DeleteModal
         confirmVisible={confirmVisible}
         setConfirmVisible={setConfirmVisible}
-        onConfirm={handleDelete}
+        onConfirm={handleLogout}
         loading={loading}
       />
     </View>
@@ -187,6 +204,41 @@ const styles = StyleSheet.create({
   cameraContent: {
     alignItems: "center",
     gap: 16,
+  },
+
+  progressCard: {
+    alignItems: "center",
+    gap: 16,
+    marginTop: 4,
+    padding: 18,
+    borderRadius: 22,
+    backgroundColor: "rgba(23,15,12,0.88)",
+    borderWidth: 1,
+    borderColor: "rgba(217,143,107,0.35)",
+  },
+
+  progressHeader: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+  },
+
+  progressTitle: {
+    flexShrink: 1,
+    fontFamily: "OpenSans_600SemiBold",
+    fontSize: 15,
+    textAlign: "center",
+    color: "#f4e8e1",
+  },
+
+  progressImage: {
+    width: 200,
+    height: 300,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "rgba(217,143,107,0.45)",
   },
 
   cameraMessage: {
