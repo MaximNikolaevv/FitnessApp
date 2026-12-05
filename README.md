@@ -25,56 +25,6 @@ Supabase provides authentication and the app’s data API. The configuration in 
 
 Guests can browse workouts and meals. Creating content and accessing the Profile tab require an account.
 
-## Project Structure
-
-```text
-src/
-├── backend/
-│   ├── api.js               Supabase and Axios configuration
-│   ├── auth/auth.js         Authentication operations
-│   ├── workout.js/          Workout operations
-│   ├── exercise.api.js      Exercise operations
-│   └── diet/diet.js         Diet operations
-├── components/
-│   ├── EditSheet.jsx        Shared edit form
-│   ├── FormField.jsx        Reusable form input
-│   ├── GuestAccessModal.jsx Guest access prompt
-│   ├── ItemActions.jsx      Edit and delete controls
-│   └── SignOutModal.jsx     Sign-out confirmation
-├── context/
-│   └── context.jsx          Authentication state
-├── navigation/
-│   ├── RootNavigator.jsx    Root navigation
-│   └── MainTabs.jsx         Main app tabs
-└── screens/
-    ├── HomeScreen.jsx
-    ├── Loginscreen.jsx
-    ├── Registerscreen.jsx
-    ├── WorkoutScreen.jsx
-    ├── workoutDetails.jsx
-    ├── CreateScreen.jsx
-    ├── CreateWorkoutScreen.jsx
-    ├── CreateExercises.jsx
-    ├── DietScreen.jsx
-    ├── CreateDietScreen.jsx
-    └── ProfileScreen.jsx
-assets/                       App icons and splash images
-img/                          App background and screen images
-```
-
-## Tech Stack
-
-- Expo SDK 58
-- React Native 0.88 and React 19
-- React Navigation 7
-- Supabase Auth and REST API
-- Axios
-- AsyncStorage
-- Expo Image and Expo Linear Gradient
-- React Native YouTube iframe
-- Expo Vector Icons
-- Oswald and Open Sans fonts
-
 ## Getting Started
 
 ### Requirements
@@ -121,6 +71,10 @@ npx expo start --tunnel
 ```
 
 Then scan the QR code with Expo Go, or open the app in a simulator.
+
+## Application Side Loading
+
+Download the application for side loading: [Google Drive](https://drive.google.com/file/d/1vHy1dwnf9ROUji3nVgXYvIzT4O_5MquB/view?usp=sharing)
 
 ## Screens
 
