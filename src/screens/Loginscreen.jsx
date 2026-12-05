@@ -190,9 +190,7 @@ export default function LoginScreen({ navigation }) {
               onPress={() => console.log("Forgot password")} // TODO
               hitSlop={8}
               style={styles.forgot}
-            >
-              <Text style={styles.forgotText}>Forgot password?</Text>
-            </Pressable>
+            ></Pressable>
 
             <Pressable
               onPress={handleLogin}
@@ -213,7 +211,7 @@ export default function LoginScreen({ navigation }) {
           {/* Footer */}
           <Link screen="Register" style={styles.footer}>
             <Text style={styles.footerText}>
-              Don't have an account?{" "}
+              Don&apos;t have an account?{" "}
               <Text style={styles.footerLink}>Sign up</Text>
             </Text>
           </Link>
