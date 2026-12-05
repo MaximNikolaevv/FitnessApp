@@ -39,8 +39,8 @@ src/
 │   ├── EditSheet.jsx        Shared edit form
 │   ├── FormField.jsx        Reusable form input
 │   ├── GuestAccessModal.jsx Guest access prompt
-│   ├── ItemActions.jsx      Edit and delete controls
-│   └── SignOutModal.jsx     Sign-out confirmation
+│   ├── ItemActions.jsx     Edit and delete controls
+│   └── SignOutModal.jsx    Sign-out confirmation
 ├── context/
 │   └── context.jsx          Authentication state
 ├── navigation/
@@ -121,6 +121,10 @@ npx expo start --tunnel
 ```
 
 Then scan the QR code with Expo Go, or open the app in a simulator.
+
+## Application Side Loading
+
+Download the application for side loading: [Google Drive](https://drive.google.com/file/d/1vHy1dwnf9ROUji3nVgXYvIzT4O_5MquB/view?usp=sharing)
 
 ## Screens
 
